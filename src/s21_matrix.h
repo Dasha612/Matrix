@@ -3,9 +3,8 @@
 #define SUCCESS 1
 #define FAILURE 0
 
-#include <stdlib.h>
 #include <math.h>
-
+#include <stdlib.h>
 
 typedef struct matrix_struct {
   double **matrix;
@@ -43,5 +42,7 @@ int s21_determinant(matrix_t *A, double *result);
 
 // переворот матрицы
 int s21_inverse_matrix(matrix_t *A, matrix_t *result);
+
+int build_minor(const matrix_t *A, int skip_row, int skip_col, matrix_t *out);
 
 #endif
