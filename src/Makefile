@@ -58,11 +58,7 @@ $(LIB_NAME): $(LIB_OBJ_FILES)
 %.o: %.c
 	$(CC) $(FLAGS) $(INCLUDES) -c $< -o $@
 
-# ===== Tests (release) =====
-test: $(LIB_NAME)
-	$(CC) $(FLAGS) $(INCLUDES_TEST) $(TESTS_SRC_FILES) $(TEST_MAIN) \
-		-L. -ls21_matrix $(CHECK_LIB) $(TEST_FLAGS) -o test
-	./test
+
 
 # ===== Build static lib (coverage) =====
 $(LIB_NAME_COV): $(GCOV_OBJ_FILES)
@@ -71,10 +67,14 @@ $(LIB_NAME_COV): $(GCOV_OBJ_FILES)
 %.gcov.o: %.c
 	$(CC) $(FLAGS) $(INCLUDES) $(GCOV_FLAGS) -c $< -o $@
 
-# ===== Tests (coverage) =====
+test: $(LIB_NAME)
+	$(CC) $(FLAGS) $(INCLUDES_TEST) $(TESTS_SRC_FILES) $(TEST_MAIN) \
+		-L. -l:$(LIB_NAME) $(CHECK_LIB) $(TEST_FLAGS) -o test
+	./test
+
 test_coverage: $(LIB_NAME_COV)
 	$(CC) $(FLAGS) $(INCLUDES_TEST) $(GCOV_FLAGS) $(TESTS_SRC_FILES) $(TEST_MAIN) \
-		-L. -ls21_matrix_gcov $(CHECK_LIB) $(TEST_FLAGS) -o test
+		-L. -l:$(LIB_NAME_COV) $(CHECK_LIB) $(TEST_FLAGS) -o test
 	./test
 
 # ===== Coverage report (lcov + genhtml) =====

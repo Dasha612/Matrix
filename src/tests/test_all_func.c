@@ -23,6 +23,15 @@ int main() {
 
   failed += run_and_report(s21_matrix_create_suite());
   failed += run_and_report(s21_remove_matrix_suite());
+  failed += run_and_report(s21_eq_matrix_suite());
+  failed += run_and_report(mult_suite());
+  failed += run_and_report(sub_suite());
+  failed += run_and_report(mult_number_suite());
+  failed += run_and_report(suite_s21_sum_matrix());
+  failed += run_and_report(s21_transpose_suite());
+   failed += run_and_report(s21_calc_complements_suite());
+  failed += run_and_report(s21_determinant_suite());
+  failed += run_and_report(suite_s21_sum_matrix());
 
 
   if (failed == 0) {

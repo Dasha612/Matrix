@@ -4,15 +4,15 @@
 
 #include "../s21_matrix.h"
 
-// --- Тесты ---
 
-// 1) Вызов с NULL-указателем — не должен падать.
+
+// 1) Вызов с NULL-указателем
 START_TEST(remove_null_pointer) {
-  s21_remove_matrix(NULL);  // если бы был segfault — тест бы упал
+  s21_remove_matrix(NULL);  
 }
 END_TEST
 
-// 2) Вызов на пустой структуре — безопасен, поля остаются нулевыми.
+// 2) Вызов на пустой структуре
 START_TEST(remove_on_empty_struct) {
   matrix_t A = (matrix_t){0};
   s21_remove_matrix(&A);
@@ -27,7 +27,7 @@ START_TEST(remove_after_create_small) {
   matrix_t A = {0};
   ck_assert_int_eq(s21_create_matrix(2, 3, &A), S21_OK);
 
-  A.matrix[0][0] = 42.0;  // что-то записали, чтобы точно было, что память выделена
+  A.matrix[0][0] = 42.0; 
 
   s21_remove_matrix(&A);
   ck_assert_ptr_null(A.matrix);
@@ -42,7 +42,7 @@ START_TEST(double_remove_is_safe) {
   ck_assert_int_eq(s21_create_matrix(3, 3, &A), S21_OK);
 
   s21_remove_matrix(&A);
-  // второй раз на уже "пустой" структуре
+
   s21_remove_matrix(&A);
 
   ck_assert_ptr_null(A.matrix);
@@ -52,7 +52,6 @@ START_TEST(double_remove_is_safe) {
 END_TEST
 
 // 5) «Полупустая» структура: rows/cols заполнены, но matrix == NULL.
-// Текущая реализация (if (A && A->matrix)) не трогает rows/cols в этом случае — проверим именно это поведение.
 START_TEST(remove_with_null_matrix_field_only) {
   matrix_t A;
   A.matrix  = NULL;
@@ -61,7 +60,7 @@ START_TEST(remove_with_null_matrix_field_only) {
 
   s21_remove_matrix(&A);
 
-  // matrix должен остаться NULL; rows/cols — без изменений (согласно реализации с проверкой A && A->matrix)
+
   ck_assert_ptr_null(A.matrix);
   ck_assert_int_eq(A.rows, 5);
   ck_assert_int_eq(A.columns, 7);
@@ -79,7 +78,7 @@ START_TEST(remove_after_create_bigger) {
 }
 END_TEST
 
-// --- Сборка suite/runner ---
+
 
 Suite* s21_remove_matrix_suite(void) {
   Suite* s = suite_create("s21_remove_matrix");
