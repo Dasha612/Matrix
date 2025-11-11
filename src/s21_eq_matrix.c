@@ -2,9 +2,12 @@
 
 int s21_eq_matrix(matrix_t *A, matrix_t *B) {
   if (!A || !B || !A->matrix || !B->matrix) {
-    return S21_INCORRECT_MATRIX;
+    return FAILURE;
   }
-  int eq = 1;
+
+  if (A->rows < 0 || A->columns < 0 || B->rows < 0 || B->columns < 0)
+    return FAILURE;
+  int eq = SUCCESS;
   if (A->rows == B->rows && A->columns == B->columns) {
     for (int i = 0; i < A->rows; i++) {
       for (int j = 0; j < A->columns; j++) {
@@ -15,7 +18,7 @@ int s21_eq_matrix(matrix_t *A, matrix_t *B) {
       }
     }
   } else {
-    eq = 0;
+    eq = FAILURE;
   }
   return eq;
 }

@@ -1,10 +1,11 @@
 Suite *s21_matrix_create_suite(void);
 Suite *s21_remove_matrix_suite(void);
-Suite* s21_eq_matrix_suite(void);
+Suite *s21_eq_matrix_suite(void);
 Suite *mult_suite(void);
-Suite* sub_suite(void);
+Suite *sub_suite(void);
 Suite *mult_number_suite(void);
 Suite *suite_s21_sum_matrix(void);
 Suite *s21_transpose_suite(void);
-Suite* s21_calc_complements_suite(void);
+Suite *s21_calc_complements_suite(void);
 Suite *s21_determinant_suite(void);
+Suite *inverse_matrix_suite(void);

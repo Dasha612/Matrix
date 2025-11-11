@@ -1,7 +1,7 @@
 
 #include <check.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "../s21_matrix.h"
 #include "test_suites.h"
@@ -17,7 +17,6 @@ int run_and_report(Suite* suite) {
   return failed;
 }
 
-
 int main() {
   int failed = 0;
 
@@ -29,10 +28,9 @@ int main() {
   failed += run_and_report(mult_number_suite());
   failed += run_and_report(suite_s21_sum_matrix());
   failed += run_and_report(s21_transpose_suite());
-   failed += run_and_report(s21_calc_complements_suite());
+  failed += run_and_report(s21_calc_complements_suite());
   failed += run_and_report(s21_determinant_suite());
-  failed += run_and_report(suite_s21_sum_matrix());
-
+  failed += run_and_report(inverse_matrix_suite());
 
   if (failed == 0) {
     printf("\n\033[1;32mAll tests passed successfully!\033[0m\n\n");
@@ -41,6 +39,6 @@ int main() {
            failed);
   }
 
-  //return (failed == 0) ? EXIT_SUCCESS : EXIT_FAILURE;
+  // return (failed == 0) ? EXIT_SUCCESS : EXIT_FAILURE;
   return 0;
 }
