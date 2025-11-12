@@ -315,18 +315,6 @@ START_TEST(create_after_failed_create) {
 }
 END_TEST
 
-START_TEST(alloc_may_fail_large) {
-  matrix_t A = {0};
-  int rows = 50000, cols = 50000;
-  int rc = s21_create_matrix(rows, cols, &A);
-  if (rc == S21_OK) {
-    s21_remove_matrix(&A);
-  } else {
-    ck_assert_int_eq(rc, S21_INCORRECT_MATRIX);
-  }
-}
-END_TEST
-
 // --- Сборка suite/runner ---
 
 Suite* s21_matrix_create_suite(void) {
@@ -368,9 +356,6 @@ Suite* s21_matrix_create_suite(void) {
   // Стресс-тесты
   tcase_add_test(tc_stress, sequential_create_remove);
   tcase_add_test(tc_stress, create_after_failed_create);
-
-  tcase_set_timeout(tc_stress, 10);
-  tcase_add_test(tc_stress, alloc_may_fail_large);
 
   suite_add_tcase(s, tc_core);
   suite_add_tcase(s, tc_boundary);

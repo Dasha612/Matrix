@@ -97,15 +97,6 @@ clean:
 
 valgrind:
 	valgrind --tool=memcheck --leak-check=yes --log-file=valgrind_log.txt ./$(TEST_EXEC)
-	# grep "ERROR SUMMARY" valgrind_log.txt | grep -v "0 errors"
-
-cppcheck:
-	cppcheck --enable=all --suppress=missingIncludeSystem $(LIB_SRC_FILES) $(TESTS_SRC_FILES)
-
-
-
-clang:
-	find . -name '*.c' -o -name '*.h' | xargs clang-format -i
 
 
 

@@ -23,11 +23,11 @@ int s21_inverse_matrix(matrix_t *A, matrix_t *result) {
     } else {
       matrix_t cof = {0};  // матрица алгебраических дополнений
       matrix_t adj = {0};  // её транспонированная
-      if (rc == S21_OK) rc = s21_calc_complements(A, &cof);
-      if (rc == S21_OK) rc = s21_transpose(&cof, &adj);
-      if (rc == S21_OK) rc = s21_create_matrix(A->rows, A->columns, result);
+      s21_calc_complements(A, &cof);
+      s21_transpose(&cof, &adj);
+      s21_create_matrix(A->rows, A->columns, result);
       double k = 1.0 / det;
-      for (int i = 0; i < A->rows && rc == S21_OK; i++) {
+      for (int i = 0; i < A->rows; i++) {
         for (int j = 0; j < A->columns; j++) {
           result->matrix[i][j] = adj.matrix[i][j] * k;
         }

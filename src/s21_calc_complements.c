@@ -11,13 +11,13 @@ int s21_calc_complements(matrix_t *A, matrix_t *result) {
   if (n == 1 && rc == S21_OK) {
     result->matrix[0][0] = 1.0;
   } else if (n > 1 && rc == S21_OK) {
-    for (int i = 0; i < n && rc == S21_OK; i++) {
+    for (int i = 0; i < n; i++) {
       for (int j = 0; j < n; j++) {
         matrix_t minor = {0};
-        rc = build_minor(A, i, j, &minor);
+        build_minor(A, i, j, &minor);
 
         double det_minor = 0.0;
-        rc = s21_determinant(&minor, &det_minor);
+        s21_determinant(&minor, &det_minor);
         s21_remove_matrix(&minor);
 
         double sign = ((i + j) % 2 == 0) ? 1.0 : -1.0;

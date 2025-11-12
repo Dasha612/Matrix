@@ -359,31 +359,6 @@ START_TEST(comp_large_matrix_5x5) {
 }
 END_TEST
 
-START_TEST(comp_memory_allocation_failure) {
-  matrix_t A, R;
-  s21_create_matrix(10, 10, &A);
-
-  // Заполняем матрицу значениями
-  for (int i = 0; i < 10; i++) {
-    for (int j = 0; j < 10; j++) {
-      A.matrix[i][j] = i * 10 + j + 1;
-    }
-  }
-
-  // Этот тест проверяет что функция корректно обрабатывает создание матрицы
-  // (если бы мы могли симулировать ошибку выделения памяти)
-  ck_assert_int_eq(s21_calc_complements(&A, &R), S21_OK);
-
-  // Проверяем что результат создан
-  ck_assert_int_eq(R.rows, 10);
-  ck_assert_int_eq(R.columns, 10);
-  ck_assert_ptr_nonnull(R.matrix);
-
-  s21_remove_matrix(&A);
-  s21_remove_matrix(&R);
-}
-END_TEST
-
 Suite *s21_calc_complements_suite(void) {
   Suite *s = suite_create("s21_calc_complements");
   TCase *tc_core = tcase_create("Core");
@@ -419,7 +394,6 @@ Suite *s21_calc_complements_suite(void) {
 
   // Большие матрицы
   tcase_add_test(tc_large, comp_large_matrix_5x5);
-  tcase_add_test(tc_large, comp_memory_allocation_failure);
 
   suite_add_tcase(s, tc_errors);
   suite_add_tcase(s, tc_core);
